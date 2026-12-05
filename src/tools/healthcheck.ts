@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { registerBridgeHealthcheckTool } from '@chrischall/mcp-utils/fetchproxy';
 import type { AngiClient } from '../client.js';
-import type { FetchproxyTransport } from '../transport-fetchproxy.js';
+import type { FetchproxyTransport } from '@chrischall/mcp-utils/fetchproxy';
 
 export function registerHealthcheckTools(
   server: McpServer,

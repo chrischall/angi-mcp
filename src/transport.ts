@@ -1,32 +1,22 @@
 // Transport seam. The MCP talks to angi.com through this interface so tests can
-// inject a stub instead of standing up a real browser bridge.
+// inject a stub instead of standing up a real browser bridge. The real
+// implementation is mcp-utils' FetchproxyTransport (transport-fetchproxy.ts).
 //
 // `status()` and `runProbe()` are typed loosely on purpose: their concrete
-// shapes belong to @fetchproxy/server (BridgeHealth / BridgeProbeResult) and
-// re-declaring them here only creates two definitions that drift apart. The
+// shapes belong to @fetchproxy/server (BridgeHealth / BridgeProbeResult). The
 // real transport returns the precise types — which are assignable to these —
-// and the shared healthcheck registrar consumes the concrete class directly.
+// and the shared healthcheck registrar consumes it directly.
 
-/** HTTP methods the bridge accepts. */
-export type BridgeMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
+import type { FetchproxyFetchInit, FetchproxyFetchResult } from '@chrischall/mcp-utils/fetchproxy';
 
-export interface FetchInit {
-  method: BridgeMethod;
-  path: string;
-  headers?: Record<string, string>;
-  body?: string;
-  /**
-   * Per-call subdomain override. Content pages live on `www`, the signed-in
-   * account app on `my` — both under the same declared apex.
-   */
-  subdomain?: string;
-}
+/**
+ * One bridge request. `subdomain` picks the host per call: content pages live
+ * on `www` (the default), the signed-in account app on `my`.
+ */
+export type FetchInit = FetchproxyFetchInit;
 
-export interface FetchResult {
-  status: number;
-  body: string;
-  url?: string;
-}
+/** The bridge's `{status, body, url}`; `url` is optional so test stubs can omit it. */
+export type FetchResult = Omit<FetchproxyFetchResult, 'url'> & { url?: string };
 
 export interface AngiTransport {
   start(): Promise<void>;
