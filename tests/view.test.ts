@@ -1,21 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createTestHarness } from '@chrischall/mcp-utils/test';
 import { AngiClient } from '../src/client.js';
-import type { AngiTransport } from '../src/transport.js';
+import { stubTransport } from './_tools.js';
 import { registerSearchTools } from '../src/tools/search.js';
 import { registerProTools } from '../src/tools/pros.js';
 
 // fleet-audit#1212: the record tools take the fleet `view` rung (compact by
 // default, `full` for Angi's whole records) instead of an opt-in `compact`
 // boolean. `compact` stays as a deprecated alias for one release.
-
-const stubTransport: AngiTransport = {
-  start: async () => {},
-  close: async () => {},
-  status: () => ({}),
-  fetch: async () => ({ status: 200, body: '' }),
-  runProbe: async () => ({}),
-};
 
 async function harnessWithSpies() {
   const client = new AngiClient({ transport: stubTransport });
