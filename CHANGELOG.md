@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1](https://github.com/chrischall/angi-mcp/compare/v1.1.0...v1.1.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#127](https://github.com/chrischall/angi-mcp/issues/127)) ([17a4d0c](https://github.com/chrischall/angi-mcp/commit/17a4d0caa4c117d4b35b56c371db008e168531f0))
+* **deps:** Bump @chrischall/mcp-utils from 3.4.0 to 3.4.1 in the production-dependencies group ([#118](https://github.com/chrischall/angi-mcp/issues/118)) ([81ce3aa](https://github.com/chrischall/angi-mcp/commit/81ce3aa2c7d2d5d04f301f1192f83f037c88bdac))
+* **deps:** Bump cross-spawn from 7.0.6 to 7.1.2 in the security group across 1 directory ([#126](https://github.com/chrischall/angi-mcp/issues/126)) ([688a031](https://github.com/chrischall/angi-mcp/commit/688a031210c27606c59dc6b78ad57501e9a8dcf5))
+* **deps:** Bump the production-dependencies group with 2 updates ([#120](https://github.com/chrischall/angi-mcp/issues/120)) ([95fb771](https://github.com/chrischall/angi-mcp/commit/95fb7713e96d850c55c2de27a1dad4d5a78f20f5))
+
 ## [1.1.0](https://github.com/chrischall/angi-mcp/compare/v1.0.8...v1.1.0) (2026-11-04)
 
 
