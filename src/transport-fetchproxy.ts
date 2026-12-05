@@ -46,7 +46,10 @@ export function createAngiTransport(opts: AngiTransportOptions): FetchproxyTrans
     ...(opts.createServer !== undefined ? { createServer: opts.createServer } : {}),
   });
 
-  if ((opts.env ?? process.env).ANGI_DEBUG === '1') {
+  // Spelled `process.env.ANGI_DEBUG` (not `(opts.env ?? process.env).X`) so
+  // the fleet surface lint sees the read and keeps the declaration live.
+  const debug = opts.env ? opts.env.ANGI_DEBUG : process.env.ANGI_DEBUG;
+  if (debug === '1') {
     const inner = transport.fetch;
     transport.fetch = async (init) => {
       const start = Date.now();
