@@ -32,11 +32,11 @@ Register it with your MCP host:
 ```
 
 You also need the **ContextMint Bridge** browser extension, with an open
-`angi.com` tab and its site access allowing `angi.com`. It is listed as
-**ContextMint Bridge** in the Chrome Web Store and, for Safari, the App Store;
-a build from the
+`angi.com` tab and its site access allowing `angi.com`. Its Chrome Web Store
+and (for Safari) App Store listings aren't public yet, so until they are,
+install a build from the
 [ContextMint Bridge releases](https://github.com/nullnet-app/contextmint-bridge/releases)
-loaded unpacked is the fallback. On the first request the extension shows an
+(the bridge repo's README has the sideload steps). On the first request the extension shows an
 8-digit pairing code to approve; the trust then persists.
 
 ContextMint Bridge is the fetchproxy browser extension under its new name, from
