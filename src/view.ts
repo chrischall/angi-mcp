@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { resolveView, viewParam, type View } from '@chrischall/mcp-utils';
+import { createViewKit, resolveView, type View } from '@chrischall/mcp-utils';
 
 /**
  * The rungs angi's record tools honour (`@chrischall/mcp-utils`' `view`
@@ -21,8 +21,10 @@ const NOTE =
   'compact returns a slim projection of each record (falling back to the full record if the projection ' +
   'does not fit the payload); "full" returns Angi\'s whole records.';
 
+const kit = createViewKit(ANGI_VIEWS, { note: NOTE, label: 'angi-mcp' });
+
 /** The `view` parameter the record tools take. */
-export const viewArg = (): ReturnType<typeof viewParam> => viewParam(ANGI_VIEWS, { note: NOTE });
+export const viewArg = (): ReturnType<typeof kit.viewArg> => kit.viewArg();
 
 /** The deprecated `compact` boolean, kept for one release. */
 export const compactAliasArg = () =>

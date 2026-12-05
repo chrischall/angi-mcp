@@ -2,8 +2,10 @@
 // angi-mcp entrypoint.
 //
 // Boot sequence:
-//   1. Construct a FetchproxyTransport on 127.0.0.1:37149 — the port the whole
-//      fetchproxy fleet shares, which the ContextMint Bridge extension dials.
+//   1. Construct the fetchproxy transport. Its port is left unset unless
+//      ANGI_WS_PORT overrides it, so @fetchproxy/server applies
+//      FETCHPROXY_WS_PORT ?? 37149 — the port the whole fetchproxy fleet
+//      shares, which the ContextMint Bridge extension dials.
 //   2. AngiClient.start() brings the bridge up BEFORE runMcp connects stdio, so
 //      a bridge that cannot come up surfaces here rather than wedging the
 //      JSON-RPC channel on the host's first tool call.
@@ -18,18 +20,19 @@
 // so every request runs inside the user's tab.
 
 import { runMcp, readPortEnv } from '@chrischall/mcp-utils';
+import { FETCHPROXY_DEFAULT_PORT } from '@chrischall/mcp-utils/fetchproxy';
 import { VERSION } from './version.js';
 import { AngiClient } from './client.js';
-import { FetchproxyTransport, DEFAULT_PORT } from './transport-fetchproxy.js';
+import { createAngiTransport } from './transport-fetchproxy.js';
 import { registerSearchTools } from './tools/search.js';
 import { registerProTools } from './tools/pros.js';
 import { registerTaxonomyTools } from './tools/taxonomy.js';
 import { registerAccountTools } from './tools/account.js';
 import { registerHealthcheckTools } from './tools/healthcheck.js';
 
-const port = readPortEnv('ANGI_WS_PORT', DEFAULT_PORT);
+const port = readPortEnv('ANGI_WS_PORT');
 
-const transport = new FetchproxyTransport({ port, version: VERSION });
+const transport = createAngiTransport({ port, version: VERSION });
 const client = new AngiClient({ transport });
 await client.start();
 
@@ -38,15 +41,15 @@ await runMcp({
   version: VERSION,
   deps: client,
   tools: [
-    (server) => registerSearchTools(server, client),
-    (server) => registerProTools(server, client),
-    (server) => registerTaxonomyTools(server, client),
-    (server) => registerAccountTools(server, client),
+    registerSearchTools,
+    registerProTools,
+    registerTaxonomyTools,
+    registerAccountTools,
     (server) => registerHealthcheckTools(server, client, transport),
   ],
   banner:
     `[angi-mcp] v${VERSION} — reads angi.com through the user's signed-in browser tab via the ` +
-    `fetchproxy bridge on 127.0.0.1:${port}. Install the ContextMint Bridge extension ` +
+    `fetchproxy bridge on 127.0.0.1:${port ?? readPortEnv('FETCHPROXY_WS_PORT', FETCHPROXY_DEFAULT_PORT)}. Install the ContextMint Bridge extension ` +
     '(see https://github.com/nullnet-app/contextmint-bridge/releases) and keep an angi.com tab open. ' +
     'This project was developed and is maintained by AI (Claude). Use at your own discretion.',
   shutdown: { onSignal: () => client.close() },

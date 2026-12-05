@@ -11,6 +11,7 @@ import {
   BotWallError,
   UnreachableError,
   SessionNotAuthenticatedError,
+  messageOf,
 } from '@chrischall/mcp-utils';
 import {
   isCloudflareChallenge,
@@ -443,7 +444,7 @@ export class AngiClient {
         );
       }
       throw new UnreachableError(
-        `Could not fetch ${url}: ${err instanceof Error ? err.message : String(err)}`
+        `Could not fetch ${url}: ${messageOf(err)}`
       );
     }
   }
