@@ -32,19 +32,16 @@ Register it with your MCP host:
 ```
 
 You also need the **ContextMint Bridge** browser extension, with an open
-`angi.com` tab and its site access allowing `angi.com`. Install it from the
-[ContextMint Bridge releases](https://github.com/nullnet-app/contextmint-bridge/releases):
-unzip the Chrome build and load it via `chrome://extensions` → *Load
-unpacked*. Safari isn't available yet (it will ship inside the ContextMint app,
-which has no public download), so use Chrome for now. On the first request the
-extension shows a pairing code to approve; the trust then persists.
+`angi.com` tab and its site access allowing `angi.com`. It is listed as
+**ContextMint Bridge** in the Chrome Web Store and, for Safari, the App Store;
+a build from the
+[ContextMint Bridge releases](https://github.com/nullnet-app/contextmint-bridge/releases)
+loaded unpacked is the fallback. On the first request the extension shows an
+8-digit pairing code to approve; the trust then persists.
 
 ContextMint Bridge is the fetchproxy browser extension under its new name, from
-the same maintainer — fetchproxy's own README
-(https://github.com/chrischall/fetchproxy#extension) points to it. Its source is
-public at https://github.com/nullnet-app/contextmint-bridge: build it yourself,
-or check a release zip against the `.sha256` file published beside it
-(`shasum -a 256 -c contextmint-bridge-chrome-<version>.zip.sha256`).
+the same maintainer. Its source is public at
+https://github.com/nullnet-app/contextmint-bridge.
 
 Run `angi_healthcheck` to confirm the bridge is connected.
 
