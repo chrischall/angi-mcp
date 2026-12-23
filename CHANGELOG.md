@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/chrischall/angi-mcp/compare/v1.1.1...v1.1.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.1 ([#136](https://github.com/chrischall/angi-mcp/issues/136)) ([342ef31](https://github.com/chrischall/angi-mcp/commit/342ef31953e4157eb1033c094bf853f0f03680d6))
+
 ## [1.1.1](https://github.com/chrischall/angi-mcp/compare/v1.1.0...v1.1.1) (2026-12-21)
 
 
